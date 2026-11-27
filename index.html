@@ -6,31 +6,152 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="Apartament"/>
-  <meta name="theme-color" content="#0f172a"/>
-  <title>Admin Apartament 4</title>
+  <meta name="theme-color" content="#0b1020"/>
+  <title>Apartament 4 Florescu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
   <style>
+    :root{
+      color-scheme:dark;
+      --bg:#0b1020; --surface:#141b2d; --surface-2:#1b2438; --line:rgba(255,255,255,.08);
+      --text:#f4f6fb; --muted:#a7b0c5; --faint:#7c87a0;
+      --accent:#4f8cff; --accent-2:#7c5cff;
+      --baie:#3987e5; --buc:#d95926; --ok:#34d399; --err:#fca5a5;
+    }
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-    html,body{margin:0;padding:0;background:#0f172a;font-family:-apple-system,'Inter','Segoe UI',sans-serif;}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;}
+    body{min-height:100vh;background-image:radial-gradient(900px 420px at 50% -120px,rgba(79,140,255,.20),transparent 70%);background-repeat:no-repeat;}
+    button,select,input{-webkit-appearance:none;appearance:none;font-family:inherit;color:inherit;}
+    button{cursor:pointer;border:0;background:none;padding:0;}
+    button:disabled{cursor:not-allowed;}
+    button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
     input[type=number]{-moz-appearance:textfield;}
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
-    button,select,input{-webkit-appearance:none;font-family:inherit;}
+    .num{font-variant-numeric:tabular-nums;}
+    .wrap{max-width:560px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 112px);}
+
+    .appbar{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 20px) 0 20px;}
+    .logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 8px 24px rgba(79,140,255,.35);flex:none;}
+    .appbar h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.4px;}
+    .appbar p{margin:2px 0 0;font-size:12px;color:var(--faint);}
+
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.22);}
+    .card-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 14px;font-size:14px;font-weight:700;}
+    .card-title small{font-size:12px;font-weight:500;color:var(--faint);}
+    .eyebrow{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--faint);}
+
+    .seg{display:flex;gap:4px;padding:4px;margin-bottom:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;}
+    .seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border-radius:12px;font-size:13px;font-weight:600;color:var(--faint);transition:background .2s,color .2s;}
+    .seg button.on{background:var(--surface-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.35);}
+
+    .year{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+    .year b{font-size:17px;font-weight:800;}
+    .icon-btn{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);color:var(--muted);flex:none;}
+    .months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+    .month{position:relative;padding:12px 0 14px;border-radius:14px;background:var(--surface-2);border:1px solid transparent;font-size:13px;font-weight:600;color:var(--muted);transition:transform .12s,background .2s;}
+    .month:active{transform:scale(.95);}
+    .month.now{border-color:rgba(79,140,255,.65);color:var(--text);}
+    .month.on{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(79,140,255,.35);}
+    .month i{position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ok);}
+    .month.on i{background:#fff;}
+    .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:12px;color:var(--muted);}
+    .legend span{display:inline-flex;align-items:center;gap:6px;}
+    .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;}
+
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 4px 10px;}
+    .section-head h2{margin:0;font-size:16px;font-weight:700;}
+
+    .meter-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+    .tile{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;}
+    .meter-head b{display:block;font-size:15px;}
+    .meter-head small{font-size:12px;color:var(--faint);}
+    .badge{margin-left:auto;padding:6px 11px;border-radius:99px;font-size:13px;font-weight:700;background:var(--surface-2);white-space:nowrap;}
+    .readings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px;}
+    .field{display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:11px 14px;border-radius:15px;background:var(--surface-2);border:1.5px solid transparent;min-width:0;}
+    label.field{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.14);transition:border-color .2s,box-shadow .2s;}
+    label.field:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(79,140,255,.18);}
+    .field input,.field select{width:100%;border:0;outline:0;background:transparent;padding:0;font-size:24px;font-weight:700;}
+    .field select{font-size:17px;cursor:pointer;}
+    .field select option{background:var(--surface-2);}
+    .field input::placeholder{color:rgba(255,255,255,.22);}
+    .old{font-size:24px;font-weight:700;color:var(--muted);}
+    .old.first{font-size:13px;font-weight:500;line-height:29px;}
+
+    .note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin:10px 0 0;border-radius:14px;font-size:13px;line-height:1.45;background:var(--surface-2);color:var(--muted);}
+    .note.err{background:rgba(248,113,113,.13);color:var(--err);}
+    .note.block{margin:0 0 14px;}
+    .note svg{flex:none;margin-top:1px;}
+
+    .primary{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:18px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 12px 28px rgba(79,140,255,.35);transition:transform .12s;}
+    .primary:active:not(:disabled){transform:scale(.98);}
+    .primary:disabled{background:var(--surface);color:var(--faint);box-shadow:none;border:1px solid var(--line);}
+    .primary.done{background:#059669;color:#fff;}
+
+    .hero{position:relative;overflow:hidden;padding:22px;border-radius:26px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,#2563eb 0%,#5b45e0 100%);box-shadow:0 18px 40px rgba(67,80,230,.35);}
+    .hero:after{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.10);}
+    .hero .eyebrow{color:rgba(255,255,255,.75);}
+    .big{margin-top:6px;font-size:46px;font-weight:800;letter-spacing:-1.8px;line-height:1.05;}
+    .big em{margin-left:6px;font-style:normal;font-size:17px;font-weight:600;letter-spacing:0;opacity:.8;}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;}
+    .stats.two{grid-template-columns:repeat(2,1fr);}
+    .stats div{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.13);}
+    .stats small{display:block;font-size:11px;opacity:.78;margin-bottom:3px;}
+    .stats b{font-size:16px;font-weight:700;}
+
+    .split{display:flex;gap:2px;height:10px;border-radius:99px;overflow:hidden;background:var(--surface-2);}
+    .split-info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+    .split-info small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-bottom:4px;}
+    .split-info b{font-size:22px;font-weight:800;}
+    .split-info span.pc{margin-left:6px;font-size:12px;color:var(--faint);font-weight:500;}
+
+    .readout{min-height:20px;margin-bottom:12px;font-size:13px;color:var(--muted);}
+    .readout b{color:var(--text);}
+    .chart{display:flex;align-items:stretch;height:150px;border-bottom:1px solid rgba(255,255,255,.14);}
+    .col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;padding:0 1px;border-radius:8px 8px 0 0;}
+    .col.on{background:rgba(255,255,255,.07);}
+    .col span{width:100%;max-width:22px;flex:none;transition:height .3s;}
+    .col span:first-child{border-radius:4px 4px 0 0;}
+    .axis{display:flex;margin-top:7px;}
+    .axis span{flex:1;min-width:0;text-align:center;font-size:10px;color:var(--faint);}
+    .axis span.on{color:var(--text);font-weight:700;}
+
+    .row{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;margin-bottom:10px;border-radius:18px;background:var(--surface);border:1px solid var(--line);transition:opacity .2s;}
+    .row-main{flex:1;min-width:0;}
+    .row-main > b{display:block;font-size:14px;font-weight:700;}
+    .row-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:5px;font-size:12px;color:var(--faint);}
+    .row-meta span{display:inline-flex;align-items:center;gap:5px;}
+    .progress{height:4px;margin-top:10px;border-radius:99px;background:var(--surface-2);}
+    .progress div{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));}
+    .row-value{font-size:18px;font-weight:800;white-space:nowrap;}
+    .row-value em{margin-left:3px;font-style:normal;font-size:12px;font-weight:500;color:var(--faint);}
+    .del{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--faint);transition:background .2s,color .2s;}
+    .del:hover,.del:focus-visible{background:rgba(248,113,113,.15);color:var(--err);}
+
+    .empty{text-align:center;padding:44px 20px;color:var(--muted);border:1px dashed rgba(255,255,255,.16);border-radius:22px;font-weight:600;font-size:14px;}
+    .empty svg{display:block;margin:0 auto 10px;opacity:.6;}
+
+    .nav{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:calc(100% - 32px);max-width:420px;display:flex;gap:6px;padding:6px;border-radius:24px;background:rgba(24,32,52,.82);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 16px 40px rgba(0,0,0,.5);}
+    .nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px;border-radius:18px;font-size:11px;font-weight:600;color:var(--faint);transition:background .2s,color .2s;}
+    .nav button.on{background:rgba(79,140,255,.18);color:#fff;}
+
     @keyframes spin{to{transform:rotate(360deg);}}
-    .spinner{width:20px;height:20px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block;}
-    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
-    .pulse{animation:pulse 1.5s infinite;}
-    ::-webkit-scrollbar{width:4px;}
-    ::-webkit-scrollbar-track{background:#1e293b;}
-    ::-webkit-scrollbar-thumb{background:#334155;border-radius:4px;}
+    .spinner{width:20px;height:20px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+    .skeleton{height:120px;border-radius:22px;background:var(--surface);margin-bottom:14px;animation:pulse 1.4s infinite;}
+    @keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+    .view{animation:rise .28s ease both;}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+    @media (max-width:340px){.stats{grid-template-columns:1fr 1fr;}.months{gap:5px;}}
   </style>
 </head>
 <body>
 <div id="root"></div>
 <script type="text/babel">
-const {useState,useEffect,useRef}=React;
+const {useState,useEffect}=React;
 
 const SUPABASE_URL="https://nivbwjpkchxbqtndshae.supabase.co";
 const SUPABASE_KEY="sb_publishable_LL4x1Gnyfm_wvTK44M1X3Q_tlYVX9uW";
@@ -40,14 +161,7 @@ const LUNI=["Ian","Feb","Mar","Apr","Mai","Iun","Iul","Aug","Sep","Oct","Nov","D
 const LUNI_FULL=["Ianuarie","Februarie","Martie","Aprilie","Mai","Iunie","Iulie","August","Septembrie","Octombrie","Noiembrie","Decembrie"];
 const CY=new Date().getFullYear();
 const CM=new Date().getMonth();
-
-// Dark theme tokens
-const D={
-  bg:"#0f172a", card:"#1e293b", card2:"#263347", border:"#334155",
-  text:"#f1f5f9", muted:"#94a3b8", sub:"#64748b",
-  blue:"#3b82f6", green:"#22c55e", red:"#ef4444",
-  header:"linear-gradient(90deg,#1e3a5f,#1d4ed8)"
-};
+const BUC="var(--buc)", BAIE="var(--baie)";
 
 async function dbLoad(table){
   const o=table==="citiri"?"an.asc,luna_index.asc,data.asc":"an.asc,luna_index.asc";
@@ -64,116 +178,144 @@ async function dbDelete(table,id){
   const r=await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${id}`,{method:"DELETE",headers:H});
   if(!r.ok)throw new Error(await r.text());
 }
-function calcConsum(e){return(parseFloat(e.bucatarie_nou)-parseFloat(e.bucatarie_vechi))+(parseFloat(e.baie_nou)-parseFloat(e.baie_vechi));}
-function DropIcon(){return React.createElement("svg",{width:14,height:18,viewBox:"0 0 18 22",fill:"none"},React.createElement("path",{d:"M9 2C9 2 2 9.5 2 14a7 7 0 0 0 14 0C16 9.5 9 2 9 2Z",fill:"currentColor",opacity:"0.9"}));}
+async function dbUpdate(table,id,patch){
+  const r=await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${id}`,{method:"PATCH",headers:{...H,"Prefer":"return=representation"},body:JSON.stringify(patch)});
+  if(!r.ok)throw new Error(await r.text());
+  const rows=await r.json();
+  // Dacă regulile din baza de date blochează UPDATE, răspunsul e OK dar gol.
+  if(!rows.length)throw new Error("Actualizarea nu a modificat niciun rând.");
+  return rows[0];
+}
+function consumBucatarie(e){return parseFloat(e.bucatarie_nou)-parseFloat(e.bucatarie_vechi);}
+function consumBaieE(e){return parseFloat(e.baie_nou)-parseFloat(e.baie_vechi);}
+function calcConsum(e){return consumBucatarie(e)+consumBaieE(e);}
+const fmt=(v,d=0)=>v.toLocaleString("ro-RO",{maximumFractionDigits:d});
+
+// ── Iconițe ──────────────────────────────────────────────────
+const ICONS={
+  home:"M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5",
+  drop:"M12 3s-7 7.5-7 12a7 7 0 0 0 14 0c0-4.500-7-12-7-12z",
+  receipt:"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
+  kitchen:"M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 1.500-3 4-3 8h3v10",
+  bath:"M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2",
+  plus:"M12 5v14M5 12h14",
+  list:"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
+  left:"M15 6l-6 6 6 6",
+  right:"M9 6l6 6-6 6",
+  trash:"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
+  check:"M5 13l4 4L19 7",
+  alert:"M12 8v5M12 16.500h.01M10.300 4L2.500 18a2 2 0 0 0 1.700 3h15.600a2 2 0 0 0 1.700-3L13.700 4a2 2 0 0 0-3.400 0z",
+};
+function Icon({name,size=18,stroke=2}){
+  return(
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={ICONS[name]}/>
+    </svg>
+  );
+}
+function Note({children,error,block}){
+  return(
+    <div className={`note${error?" err":""}${block?" block":""}`} role={error?"alert":undefined}>
+      <Icon name={error?"alert":"check"} size={16}/><span>{children}</span>
+    </div>
+  );
+}
+function Segmented({value,onChange,first}){
+  return(
+    <div className="seg">
+      {[first,["istoric","Istoric","list"]].map(([id,label,icon])=>(
+        <button key={id} className={value===id?"on":""} onClick={()=>onChange(id)}><Icon name={icon} size={15}/>{label}</button>
+      ))}
+    </div>
+  );
+}
+function DeleteButton({label,onClick}){
+  return <button className="del" onClick={onClick} aria-label={`Șterge ${label}`} title="Șterge"><Icon name="trash" size={17}/></button>;
+}
+function Empty({icon,text}){
+  return <div className="empty"><Icon name={icon} size={34} stroke={1.5}/>{text}</div>;
+}
+
+// ── Grafic cu coloane (ultimele 12 înregistrări) ─────────────
+function BarChart({items,colors,detail}){
+  const [activeId,setActiveId]=useState(null);
+  const last=items.slice(-12);
+  const active=last.find(i=>i.id===activeId)||last[last.length-1];
+  const total=i=>i.values.reduce((a,v)=>a+Math.max(0,v),0);
+  const max=Math.max(1,...last.map(total));
+  return(
+    <div>
+      <div className="readout num">{detail(active)}</div>
+      <div className="chart">
+        {last.map(item=>(
+          <button key={item.id} className={`col${item.id===active.id?" on":""}`} aria-label={item.title}
+            onClick={()=>setActiveId(item.id)} onMouseEnter={()=>setActiveId(item.id)}>
+            {item.values.map((v,i)=>v>0&&<span key={i} style={{height:Math.max(3,(v/max)*140),background:colors[i]}}/>)}
+          </button>
+        ))}
+      </div>
+      <div className="axis">
+        {last.map(item=><span key={item.id} className={item.id===active.id?"on":""}>{item.label}</span>)}
+      </div>
+    </div>
+  );
+}
 
 // ── MonthPicker ──────────────────────────────────────────────
 function MonthPicker({selectedMonth,selectedYear,onChange,history}){
   const [year,setYear]=useState(selectedYear);
   const saved=new Set(history.map(e=>`${e.luna_index}-${e.an}`));
   return(
-    <div style={{background:D.card,borderRadius:18,padding:"16px 14px",marginBottom:18,border:`1px solid ${D.border}`}}>
-      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}}>
-        <button onClick={()=>setYear(y=>y-1)} style={{background:D.card2,border:"none",borderRadius:8,width:34,height:34,cursor:"pointer",fontSize:18,color:D.text,fontWeight:700}}>‹</button>
-        <span style={{fontWeight:800,fontSize:17,color:D.text}}>{year}</span>
-        <button onClick={()=>setYear(y=>y+1)} style={{background:D.card2,border:"none",borderRadius:8,width:34,height:34,cursor:"pointer",fontSize:18,color:D.text,fontWeight:700}}>›</button>
+    <div className="card">
+      <div className="year">
+        <button className="icon-btn" onClick={()=>setYear(y=>y-1)} aria-label="Anul anterior"><Icon name="left"/></button>
+        <b className="num">{year}</b>
+        <button className="icon-btn" onClick={()=>setYear(y=>y+1)} aria-label="Anul următor"><Icon name="right"/></button>
       </div>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:6}}>
+      <div className="months">
         {LUNI.map((l,i)=>{
           const isSel=selectedMonth===i&&selectedYear===year;
-          const isSaved=saved.has(`${i}-${year}`);
           const isCur=i===CM&&year===CY;
           return(
-            <button key={i} onClick={()=>onChange(i,year)} style={{
-              padding:"10px 4px",borderRadius:10,position:"relative",
-              border:isSel?`2px solid ${D.blue}`:isCur?`2px solid #3b82f655`:`2px solid transparent`,
-              background:isSel?"linear-gradient(135deg,#1d4ed8,#1e3a5f)":isCur?`${D.blue}18`:D.card2,
-              color:isSel?"#fff":D.text,fontWeight:isSel?700:500,fontSize:13,cursor:"pointer",
-            }}>
-              {l}
-              {isSaved&&<span style={{position:"absolute",top:3,right:5,width:5,height:5,borderRadius:"50%",background:isSel?"#fff":D.green,display:"block"}}/>}
+            <button key={i} className={`month${isCur?" now":""}${isSel?" on":""}`} onClick={()=>onChange(i,year)}>
+              {l}{saved.has(`${i}-${year}`)&&<i/>}
             </button>
           );
         })}
       </div>
-      <div style={{display:"flex",gap:14,marginTop:10}}>
-        <span style={{fontSize:11,color:D.sub,display:"flex",alignItems:"center",gap:4}}><span style={{width:6,height:6,borderRadius:"50%",background:D.green,display:"inline-block"}}/> Salvat</span>
-        <span style={{fontSize:11,color:D.sub,display:"flex",alignItems:"center",gap:4}}><span style={{display:"inline-block",width:11,height:11,borderRadius:3,border:`2px solid ${D.blue}55`,background:`${D.blue}18`}}/> Luna curentă</span>
+      <div className="legend">
+        <span><span className="dot" style={{background:"var(--ok)"}}/>Salvat</span>
+        <span><span className="dot" style={{border:"1.5px solid var(--accent)"}}/>Luna curentă</span>
       </div>
     </div>
   );
 }
 
 // ── WaterCard ────────────────────────────────────────────────
-function WaterCard({label,emoji,vechi,nou,onChangeNou,color}){
-  const consum=nou!==""&&vechi!==""?(parseFloat(nou)-parseFloat(vechi)).toFixed(0):null;
-  const consumOk=consum!==null&&!isNaN(consum)&&parseFloat(consum)>=0;
-  const hasVechi=vechi!==""&&vechi!==null&&vechi!==undefined;
+function WaterCard({label,icon,vechi,nou,maxim,onChangeNou,color}){
+  const pesteMaxim=nou!==""&&maxim!==""&&parseFloat(nou)>parseFloat(maxim);
+  const consum=nou!==""&&vechi!==""?parseFloat(nou)-parseFloat(vechi):null;
+  const consumOk=consum!==null&&!isNaN(consum)&&consum>=0&&!pesteMaxim;
+  const hasVechi=vechi!=="";
   return(
-    <div style={{background:D.card,borderRadius:18,padding:"18px 16px",flex:1,minWidth:140,border:`1px solid ${D.border}`,position:"relative",overflow:"hidden"}}>
-      <div style={{position:"absolute",top:-14,right:-14,width:60,height:60,borderRadius:"50%",background:`${color}18`,pointerEvents:"none"}}/>
-      <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:14}}>
-        <span style={{fontSize:22}}>{emoji}</span>
-        <div>
-          <div style={{fontWeight:700,fontSize:14,color:D.text}}>{label}</div>
-          <div style={{fontSize:11,color:D.sub}}>Index contor</div>
+    <div className="card">
+      <div className="meter-head">
+        <div className="tile" style={{background:`color-mix(in srgb, ${color} 20%, transparent)`,color}}><Icon name={icon} size={21}/></div>
+        <div><b>{label}</b><small>Index contor</small></div>
+        {consumOk&&<span className="badge num">+{fmt(consum,2)} m³</span>}
+      </div>
+      <div className="readings">
+        <div className="field">
+          <span className="eyebrow">Index vechi</span>
+          {hasVechi?<span className="old num">{parseFloat(vechi)}</span>:<span className="old first">Prima citire</span>}
         </div>
+        <label className="field">
+          <span className="eyebrow">Index nou</span>
+          <input className="num" type="number" inputMode="decimal" step="1" min="0" placeholder="0" value={nou} onChange={e=>onChangeNou(e.target.value)}/>
+        </label>
       </div>
-      <div style={{marginBottom:10,background:D.card2,borderRadius:10,padding:"10px 12px",border:`1px solid ${D.border}`}}>
-        <div style={{fontSize:10,fontWeight:600,color:D.sub,textTransform:"uppercase",letterSpacing:"0.4px",marginBottom:4}}>Index vechi</div>
-        {hasVechi?(
-          <div style={{fontSize:20,fontWeight:700,color:D.muted,fontVariantNumeric:"tabular-nums"}}>{parseInt(parseFloat(vechi))}</div>
-        ):(
-          <div style={{fontSize:12,color:D.sub,fontStyle:"italic"}}>Prima citire</div>
-        )}
-      </div>
-      <label style={{display:"flex",flexDirection:"column",gap:4}}>
-        <span style={{fontSize:10,fontWeight:600,color:D.sub,textTransform:"uppercase",letterSpacing:"0.4px"}}>Index nou</span>
-        <input type="number" step="1" min="0" placeholder="ex: 125" value={nou} onChange={e=>onChangeNou(e.target.value)}
-          style={{border:`1.5px solid ${color}66`,borderRadius:10,padding:"11px 12px",fontSize:20,color:D.text,outline:"none",fontVariantNumeric:"tabular-nums",background:D.card2,width:"100%",fontWeight:700}}
-          onFocus={e=>e.target.style.border=`2px solid ${color}`}
-          onBlur={e=>e.target.style.border=`1.5px solid ${color}66`}
-        />
-      </label>
-      {consumOk&&(
-        <div style={{marginTop:10,background:`${color}18`,borderRadius:10,padding:"9px 12px",display:"flex",alignItems:"center",justifyContent:"space-between",border:`1px solid ${color}30`}}>
-          <div style={{display:"flex",alignItems:"center",gap:6,color}}><DropIcon/><span style={{fontSize:12,fontWeight:600}}>Consum</span></div>
-          <span style={{fontSize:18,fontWeight:800,color,fontVariantNumeric:"tabular-nums"}}>{consum} <span style={{fontSize:11,fontWeight:500}}>m³</span></span>
-        </div>
-      )}
-      {consum!==null&&!isNaN(consum)&&parseFloat(consum)<0&&(
-        <div style={{marginTop:8,color:D.red,fontSize:12,background:"#ef444420",borderRadius:8,padding:"7px 10px"}}>⚠️ Trebuie mai mare decât {parseInt(parseFloat(vechi))}.</div>
-      )}
-    </div>
-  );
-}
-
-// ── Grafic Facturi ───────────────────────────────────────────
-function GraficFacturi({facturi}){
-  if(facturi.length===0)return null;
-  const maxVal=Math.max(...facturi.map(f=>parseFloat(f.total_plata)));
-  const last12=facturi.slice(-12);
-  return(
-    <div style={{background:D.card,borderRadius:18,padding:"18px 16px",marginBottom:16,border:`1px solid ${D.border}`}}>
-      <div style={{fontWeight:700,color:D.text,fontSize:14,marginBottom:16}}>📊 Evoluție plăți lunare</div>
-      <div style={{display:"flex",alignItems:"flex-end",gap:6,height:120}}>
-        {last12.map((f,i)=>{
-          const h=Math.max(8,Math.round((parseFloat(f.total_plata)/maxVal)*110));
-          const isLast=i===last12.length-1;
-          return(
-            <div key={f.id} style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:4}}>
-              <div style={{fontSize:9,color:D.sub,fontWeight:600,fontVariantNumeric:"tabular-nums"}}>{parseFloat(f.total_plata).toFixed(0)}</div>
-              <div style={{width:"100%",height:h,borderRadius:"6px 6px 3px 3px",background:isLast?"linear-gradient(180deg,#22c55e,#16a34a)":"linear-gradient(180deg,#3b82f6,#1d4ed8)",transition:"height 0.3s"}}/>
-              <div style={{fontSize:9,color:D.sub,textAlign:"center",lineHeight:1.2}}>{f.luna.split(" ")[0]}</div>
-            </div>
-          );
-        })}
-      </div>
-      <div style={{display:"flex",justifyContent:"space-between",marginTop:10,paddingTop:10,borderTop:`1px solid ${D.border}`}}>
-        <span style={{fontSize:11,color:D.sub}}>Min: <b style={{color:D.text}}>{Math.min(...facturi.map(f=>parseFloat(f.total_plata))).toFixed(0)} lei</b></span>
-        <span style={{fontSize:11,color:D.sub}}>Max: <b style={{color:D.text}}>{maxVal.toFixed(0)} lei</b></span>
-        <span style={{fontSize:11,color:D.sub}}>Med: <b style={{color:D.text}}>{(facturi.reduce((a,f)=>a+parseFloat(f.total_plata),0)/facturi.length).toFixed(0)} lei</b></span>
-      </div>
+      {consum!==null&&consum<0&&<Note error>Trebuie să fie cel puțin {parseFloat(vechi)}.</Note>}
+      {pesteMaxim&&<Note error>Cel mult {parseFloat(maxim)} (indexul citirii următoare).</Note>}
     </div>
   );
 }
@@ -190,13 +332,34 @@ function TabApa({citiri,setCitiri}){
   const [deletingId,setDeletingId]=useState(null);
   const [view,setView]=useState("introduce");
 
-  const lastBuc=citiri.length>0?String(citiri[citiri.length-1].bucatarie_nou):"";
-  const lastBaie=citiri.length>0?String(citiri[citiri.length-1].baie_nou):"";
+  // citiri e sortată cronologic: căutăm vecinii lunii selectate.
+  const pozitie=e=>e.an*12+e.luna_index;
+  const selPoz=selYear*12+selMonth;
+  const existaLuna=citiri.some(e=>pozitie(e)===selPoz);
+  const anterioara=citiri.filter(e=>pozitie(e)<selPoz).pop();
+  const urmatoarea=citiri.find(e=>pozitie(e)>selPoz);
+  const inaintePrimei=!existaLuna&&!anterioara&&!!urmatoarea;
+  const blocat=existaLuna||inaintePrimei;
+  const primaCitire=citiri.length===0;
 
-  const handleMonthChange=(m,y)=>{setSelMonth(m);setSelYear(y);setBucNou("");setBaieNou("");};
-  const consumBuc=bucNou!==""&&lastBuc!==""?parseFloat(bucNou)-parseFloat(lastBuc):null;
-  const consumBaie=baieNou!==""&&lastBaie!==""?parseFloat(baieNou)-parseFloat(lastBaie):null;
-  const totalConsum=consumBuc!==null&&consumBaie!==null&&consumBuc>=0&&consumBaie>=0?(consumBuc+consumBaie).toFixed(0):null;
+  const vechiBuc=!blocat&&anterioara?String(anterioara.bucatarie_nou):"";
+  const vechiBaie=!blocat&&anterioara?String(anterioara.baie_nou):"";
+  const maxBuc=!blocat&&urmatoarea?String(urmatoarea.bucatarie_nou):"";
+  const maxBaie=!blocat&&urmatoarea?String(urmatoarea.baie_nou):"";
+
+  const handleMonthChange=(m,y)=>{setSelMonth(m);setSelYear(y);setBucNou("");setBaieNou("");setError(null);};
+  // La prima citire nu există index vechi, deci consumul e 0.
+  const calcDiferenta=(nou,vechi,maxim)=>{
+    const n=parseFloat(nou);
+    if(blocat||isNaN(n)||n<0)return null;
+    if(maxim!==""&&n>parseFloat(maxim))return null;
+    if(primaCitire)return 0;
+    const d=n-parseFloat(vechi);
+    return d>=0?d:null;
+  };
+  const consumBuc=calcDiferenta(bucNou,vechiBuc,maxBuc);
+  const consumBaie=calcDiferenta(baieNou,vechiBaie,maxBaie);
+  const totalConsum=consumBuc!==null&&consumBaie!==null?consumBuc+consumBaie:null;
   const canSave=totalConsum!==null&&!saving;
 
   const handleSave=async()=>{
@@ -204,15 +367,34 @@ function TabApa({citiri,setCitiri}){
     setSaving(true);setError(null);
     try{
       const luna=`${LUNI_FULL[selMonth]} ${selYear}`;
-      const row={data:luna,luna,luna_index:selMonth,an:selYear,bucatarie_vechi:parseFloat(lastBuc)||0,bucatarie_nou:parseFloat(bucNou),baie_vechi:parseFloat(lastBaie)||0,baie_nou:parseFloat(baieNou)};
+      const nouBuc=parseFloat(bucNou),nouBaie=parseFloat(baieNou);
+      const row={data:luna,luna,luna_index:selMonth,an:selYear,bucatarie_vechi:primaCitire?nouBuc:parseFloat(vechiBuc),bucatarie_nou:nouBuc,baie_vechi:primaCitire?nouBaie:parseFloat(vechiBaie),baie_nou:nouBaie};
       const r=await dbInsert("citiri",row);
-      setCitiri(h=>[...h,r].sort((a,b)=>a.an-b.an||a.luna_index-b.luna_index));
+      let actualizata=null;
+      if(urmatoarea){
+        // Citirea următoare pornește acum de la indexul nou introdus.
+        try{actualizata=await dbUpdate("citiri",urmatoarea.id,{bucatarie_vechi:nouBuc,baie_vechi:nouBaie});}
+        catch(e){
+          try{await dbDelete("citiri",r.id);}
+          catch(e2){
+            setCitiri(h=>[...h,r].sort((a,b)=>a.an-b.an||a.luna_index-b.luna_index));
+            setError(`Citirea s-a salvat, dar ${urmatoarea.luna} nu a putut fi actualizată. Șterge citirea nouă din Istoric.`);
+            return;
+          }
+          setError(`Nu s-a salvat nimic: ${urmatoarea.luna} nu a putut fi actualizată.`);
+          return;
+        }
+      }
+      setCitiri(h=>[...h.map(e=>actualizata&&e.id===actualizata.id?actualizata:e),r].sort((a,b)=>a.an-b.an||a.luna_index-b.luna_index));
       setSaved(true);setTimeout(()=>setSaved(false),2500);
       setBucNou("");setBaieNou("");
     }catch(e){setError("Eroare la salvare.");}
     finally{setSaving(false);}
   };
   const handleDelete=async(id)=>{
+    const idx=citiri.findIndex(e=>e.id===id);
+    const avertisment=idx>=0&&idx<citiri.length-1?"\n\nAtenție: nu e ultima citire. Consumul ei va dispărea din total dacă nu o introduci din nou.":"";
+    if(!window.confirm(`Ștergi citirea ${citiri[idx]?.luna}?${avertisment}`))return;
     setDeletingId(id);
     try{await dbDelete("citiri",id);setCitiri(h=>h.filter(e=>e.id!==id));}
     catch(e){setError("Eroare la ștergere.");}
@@ -220,108 +402,95 @@ function TabApa({citiri,setCitiri}){
   };
 
   const totalCum=citiri.reduce((acc,e)=>acc+calcConsum(e),0);
+  const totalBuc=citiri.reduce((acc,e)=>acc+consumBucatarie(e),0);
+  const totalBaie=citiri.reduce((acc,e)=>acc+consumBaieE(e),0);
   const avg=citiri.length>0?totalCum/citiri.length:0;
   let running=0;
   const withCumul=citiri.map(e=>{running+=calcConsum(e);return{...e,cumulative:running};});
+  const pct=v=>totalCum>0?Math.round((v/totalCum)*100):0;
 
   return(
     <div>
-      <div style={{display:"flex",gap:8,marginBottom:18}}>
-        {["introduce","istoric"].map(v=>(
-          <button key={v} onClick={()=>setView(v)} style={{flex:1,padding:"10px",borderRadius:12,border:"none",background:view===v?D.blue:D.card,color:view===v?"#fff":D.muted,fontWeight:600,fontSize:13,cursor:"pointer"}}>
-            {v==="introduce"?"✏️ Introduce":"📋 Istoric"}
-          </button>
-        ))}
-      </div>
-      {error&&<div style={{background:"#ef444420",color:"#fca5a5",padding:"10px 14px",fontSize:13,borderRadius:10,marginBottom:14,fontWeight:600}}>⚠️ {error}</div>}
+      <Segmented value={view} onChange={setView} first={["introduce","Citire nouă","plus"]}/>
+      {error&&<Note error block>{error}</Note>}
 
       {view==="introduce"&&(
-        <div>
-          <div style={{fontSize:10,fontWeight:600,color:D.sub,textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:8}}>📅 Selectează luna</div>
+        <div className="view">
           <MonthPicker selectedMonth={selMonth} selectedYear={selYear} onChange={handleMonthChange} history={citiri}/>
-          <div style={{background:`${D.blue}18`,border:`1px solid ${D.blue}44`,borderRadius:12,padding:"9px 14px",marginBottom:14,color:D.blue,fontWeight:700,fontSize:13}}>
-            📌 {LUNI_FULL[selMonth]} {selYear}
-          </div>
-          <div style={{display:"flex",gap:10,flexWrap:"wrap",marginBottom:14}}>
-            <WaterCard label="Bucătărie" emoji="🍽️" color="#3b82f6" vechi={lastBuc} nou={bucNou} onChangeNou={v=>setBucNou(v)}/>
-            <WaterCard label="Baie" emoji="🛁" color="#22c55e" vechi={lastBaie} nou={baieNou} onChangeNou={v=>setBaieNou(v)}/>
-          </div>
-          {totalConsum&&(
-            <div style={{background:"linear-gradient(90deg,#1e3a5f,#1d4ed8)",borderRadius:14,padding:"14px 18px",color:"#fff",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:10,marginBottom:12}}>
-              <div>
-                <div style={{fontSize:11,opacity:0.7,marginBottom:2}}>Consum total citire</div>
-                <div style={{fontSize:26,fontWeight:900,fontVariantNumeric:"tabular-nums"}}>{totalConsum} <span style={{fontSize:13,fontWeight:500}}>m³</span></div>
-              </div>
-              <div style={{display:"flex",gap:14}}>
-                <div style={{textAlign:"center"}}><div style={{fontSize:10,opacity:0.65}}>🍽️ Buc.</div><div style={{fontWeight:700,fontSize:15}}>{consumBuc.toFixed(0)}</div></div>
-                <div style={{width:1,background:"rgba(255,255,255,0.2)"}}/>
-                <div style={{textAlign:"center"}}><div style={{fontSize:10,opacity:0.65}}>🛁 Baie</div><div style={{fontWeight:700,fontSize:15}}>{consumBaie.toFixed(0)}</div></div>
-              </div>
-            </div>
+          <div className="section-head"><h2>{LUNI_FULL[selMonth]} {selYear}</h2></div>
+          {blocat?(
+            <Note error={inaintePrimei} block>
+              {existaLuna?"Luna aceasta are deja o citire. Ca să o corectezi, șterge-o din Istoric și introdu-o din nou.":"Luna aceasta e înaintea primei citiri salvate și nu poate fi adăugată."}
+            </Note>
+          ):(
+            <>
+              <WaterCard label="Bucătărie" icon="kitchen" color={BUC} vechi={vechiBuc} maxim={maxBuc} nou={bucNou} onChangeNou={setBucNou}/>
+              <WaterCard label="Baie" icon="bath" color={BAIE} vechi={vechiBaie} maxim={maxBaie} nou={baieNou} onChangeNou={setBaieNou}/>
+            </>
           )}
-          <button onClick={handleSave} disabled={!canSave} style={{width:"100%",padding:"14px",borderRadius:14,border:"none",background:canSave?"linear-gradient(90deg,#22c55e,#16a34a)":D.card,color:canSave?"#fff":D.sub,fontSize:15,fontWeight:700,cursor:canSave?"pointer":"not-allowed",display:"flex",alignItems:"center",justifyContent:"center",gap:8}}>
-            {saving?<div className="spinner"/>:saved?"✅ Salvat!":"💾 Salvează în Baza de Date"}
-          </button>
+          {!(blocat&&!saved)&&(
+            <button className={`primary${saved?" done":""}`} onClick={handleSave} disabled={!canSave&&!saved}>
+              {saving?<span className="spinner"/>:saved?<><Icon name="check"/>Salvat!</>:
+                totalConsum!==null?`Salvează citirea · ${fmt(totalConsum,2)} m³`:"Salvează citirea"}
+            </button>
+          )}
         </div>
       )}
 
-      {view==="istoric"&&(
-        <div>
-          <div style={{background:"linear-gradient(135deg,#1e3a5f,#1d4ed8)",borderRadius:18,padding:"18px",marginBottom:12,color:"#fff"}}>
-            <div style={{fontSize:10,opacity:0.7,textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:4}}>💧 Total apă consumată</div>
-            <div style={{fontSize:36,fontWeight:900,lineHeight:1}}>{totalCum.toFixed(0)}<span style={{fontSize:15,fontWeight:500,marginLeft:5}}>m³</span></div>
-            <div style={{fontSize:11,opacity:0.6,marginTop:4,marginBottom:12}}>din {citiri.length} citiri</div>
-            <div style={{display:"flex",gap:8}}>
-              <div style={{flex:1,background:"rgba(255,255,255,0.1)",borderRadius:10,padding:"9px",textAlign:"center"}}>
-                <div style={{fontSize:10,opacity:0.7}}>Medie / citire</div>
-                <div style={{fontSize:17,fontWeight:800}}>{avg.toFixed(1)} m³</div>
-              </div>
-              <div style={{flex:1,background:"rgba(255,255,255,0.1)",borderRadius:10,padding:"9px",textAlign:"center"}}>
-                <div style={{fontSize:10,opacity:0.7}}>Ultima citire</div>
-                <div style={{fontSize:17,fontWeight:800}}>{citiri.length>0?calcConsum(citiri[citiri.length-1]).toFixed(0)+" m³":"-"}</div>
-              </div>
+      {view==="istoric"&&(citiri.length===0?<Empty icon="drop" text="Nicio citire salvată"/>:(
+        <div className="view">
+          <div className="hero">
+            <div className="eyebrow">Total apă consumată</div>
+            <div className="big num">{fmt(totalCum)}<em>m³</em></div>
+            <div className="stats num">
+              <div><small>Citiri</small><b>{citiri.length}</b></div>
+              <div><small>Medie</small><b>{fmt(avg,1)} m³</b></div>
+              <div><small>Ultima</small><b>{fmt(calcConsum(citiri[citiri.length-1]))} m³</b></div>
             </div>
           </div>
-          <div style={{display:"flex",gap:8,marginBottom:14}}>
-            {[{label:"🍽️ Bucătărie",color:"#3b82f6",val:citiri.reduce((a,e)=>a+(parseFloat(e.bucatarie_nou)-parseFloat(e.bucatarie_vechi)),0)},{label:"🛁 Baie",color:"#22c55e",val:citiri.reduce((a,e)=>a+(parseFloat(e.baie_nou)-parseFloat(e.baie_vechi)),0)}].map(({label,color,val})=>(
-              <div key={label} style={{flex:1,background:D.card,borderRadius:14,padding:"12px",border:`1px solid ${D.border}`,textAlign:"center"}}>
-                <div style={{fontSize:11,color:D.sub,marginBottom:3}}>{label}</div>
-                <div style={{fontSize:22,fontWeight:800,color}}>{val.toFixed(0)} <span style={{fontSize:11,fontWeight:500,color:D.sub}}>m³</span></div>
-                <div style={{fontSize:10,color:D.sub,marginTop:2}}>{totalCum>0?((val/totalCum)*100).toFixed(0):0}%</div>
-              </div>
-            ))}
-          </div>
-          {withCumul.length===0?(
-            <div style={{textAlign:"center",padding:"40px 20px",color:D.sub,background:D.card,borderRadius:16,border:`1px dashed ${D.border}`}}>
-              <div style={{fontSize:36,marginBottom:8}}>💧</div>
-              <div style={{fontWeight:600,color:D.muted}}>Nicio citire salvată</div>
+
+          <div className="card">
+            <h3 className="card-title">Unde consumi</h3>
+            <div className="split">
+              <div style={{width:`${pct(totalBuc)}%`,background:BUC}}/>
+              <div style={{flex:1,background:totalCum>0?BAIE:"transparent"}}/>
             </div>
-          ):withCumul.map(entry=>{
-            const buc=parseFloat(entry.bucatarie_nou)-parseFloat(entry.bucatarie_vechi);
-            const baie=parseFloat(entry.baie_nou)-parseFloat(entry.baie_vechi);
-            return(
-              <div key={entry.id} style={{borderRadius:14,background:D.card,border:`1px solid ${D.border}`,marginBottom:8,overflow:"hidden",opacity:deletingId===entry.id?0.4:1}}>
-                <div style={{display:"flex",alignItems:"center",gap:8,padding:"11px 14px 5px",flexWrap:"wrap"}}>
-                  <div style={{flex:"1 1 auto",fontWeight:700,color:D.text,fontSize:13}}>📅 {entry.luna}</div>
-                  <div style={{display:"flex",gap:8,alignItems:"center"}}>
-                    <span style={{fontSize:12,color:D.sub}}>🍽️ <b style={{color:"#3b82f6"}}>{buc.toFixed(0)}</b></span>
-                    <span style={{fontSize:12,color:D.sub}}>🛁 <b style={{color:"#22c55e"}}>{baie.toFixed(0)}</b></span>
-                    <span style={{fontSize:12,background:D.blue,color:"#fff",borderRadius:6,padding:"2px 8px",fontWeight:700}}>{(buc+baie).toFixed(0)} m³</span>
-                  </div>
-                  <button onClick={()=>handleDelete(entry.id)} style={{background:"none",border:"none",cursor:"pointer",color:D.border,fontSize:16,padding:"2px 4px"}}>✕</button>
+            <div className="split-info num">
+              {[["Bucătărie",BUC,totalBuc],["Baie",BAIE,totalBaie]].map(([n,c,v])=>(
+                <div key={n}><small><span className="dot" style={{background:c}}/>{n}</small><b>{fmt(v)} m³</b><span className="pc">{pct(v)}%</span></div>
+              ))}
+            </div>
+          </div>
+
+          <div className="card">
+            <h3 className="card-title">Consum pe citire<small>ultimele {Math.min(12,citiri.length)}</small></h3>
+            <BarChart colors={[BAIE,BUC]}
+              items={citiri.map(e=>({id:e.id,label:LUNI[e.luna_index],title:e.luna,values:[consumBaieE(e),consumBucatarie(e)]}))}
+              detail={i=><><b>{i.title}</b> · {fmt(i.values[0]+i.values[1],2)} m³ (bucătărie {fmt(i.values[1],2)}, baie {fmt(i.values[0],2)})</>}/>
+            <div className="legend">
+              <span><span className="dot" style={{background:BUC}}/>Bucătărie</span>
+              <span><span className="dot" style={{background:BAIE}}/>Baie</span>
+            </div>
+          </div>
+
+          <div className="section-head"><h2>Toate citirile</h2></div>
+          {[...withCumul].reverse().map(entry=>(
+            <div key={entry.id} className="row" style={{opacity:deletingId===entry.id?0.4:1}}>
+              <div className="row-main num">
+                <b>{entry.luna}</b>
+                <div className="row-meta">
+                  <span><span className="dot" style={{background:BUC}}/>{fmt(consumBucatarie(entry),2)}</span>
+                  <span><span className="dot" style={{background:BAIE}}/>{fmt(consumBaieE(entry),2)}</span>
+                  <span>cumulat {fmt(entry.cumulative,2)} m³</span>
                 </div>
-                <div style={{padding:"4px 14px 9px",display:"flex",alignItems:"center",gap:8}}>
-                  <span style={{fontSize:10,color:D.sub,whiteSpace:"nowrap"}}>Cumulat:</span>
-                  <div style={{flex:1,background:D.card2,borderRadius:99,height:4}}>
-                    <div style={{height:"100%",borderRadius:99,background:`linear-gradient(90deg,${D.blue},#60a5fa)`,width:`${Math.min(100,(entry.cumulative/40)*100)}%`}}/>
-                  </div>
-                  <span style={{fontSize:11,fontWeight:700,color:D.blue,whiteSpace:"nowrap"}}>{entry.cumulative.toFixed(0)} m³</span>
-                </div>
+                <div className="progress"><div style={{width:`${totalCum>0?Math.min(100,(entry.cumulative/totalCum)*100):0}%`}}/></div>
               </div>
-            );
-          })}
+              <div className="row-value num">{fmt(calcConsum(entry),2)}<em>m³</em></div>
+              <DeleteButton label={entry.luna} onClick={()=>handleDelete(entry.id)}/>
+            </div>
+          ))}
         </div>
-      )}
+      ))}
     </div>
   );
 }
@@ -337,12 +506,20 @@ function TabFacturi({facturi,setFacturi}){
   const [total,setTotal]=useState("");
   const [view,setView]=useState("adauga");
 
+  const lunaIdx=LUNI_FULL.indexOf(luna);
+  const anNr=Number(an);
+  const sumaNr=Number(total);
+  const problema=
+    !Number.isInteger(anNr)||anNr<2000||anNr>2100?"Anul nu este valid.":
+    facturi.some(f=>f.an===anNr&&f.luna_index===lunaIdx)?`Există deja un tabel pentru ${luna} ${anNr}. Ca să îl corectezi, șterge-l din Istoric.`:
+    total!==""&&!(sumaNr>0)?"Suma trebuie să fie mai mare decât 0.":null;
+  const canSave=total!==""&&!problema&&!saving;
+
   const handleSave=async()=>{
-    if(!total||!luna||!an)return;
+    if(!canSave)return;
     setSaving(true);setError(null);
-    const lunaIdx=LUNI_FULL.findIndex(l=>l.toLowerCase()===luna.toLowerCase());
     try{
-      const row={luna:`${luna} ${an}`,luna_index:lunaIdx>=0?lunaIdx:0,an:parseInt(an),total_plata:parseFloat(total)};
+      const row={luna:`${luna} ${anNr}`,luna_index:lunaIdx,an:anNr,total_plata:sumaNr};
       const r=await dbInsert("facturi",row);
       setFacturi(h=>[...h,r].sort((a,b)=>a.an-b.an||a.luna_index-b.luna_index));
       setSaved(true);setTimeout(()=>setSaved(false),2500);
@@ -351,95 +528,79 @@ function TabFacturi({facturi,setFacturi}){
     finally{setSaving(false);}
   };
   const handleDelete=async(id)=>{
+    if(!window.confirm(`Ștergi tabelul ${facturi.find(f=>f.id===id)?.luna}?`))return;
     setDeletingId(id);
     try{await dbDelete("facturi",id);setFacturi(h=>h.filter(e=>e.id!==id));}
     catch(e){setError("Eroare la ștergere.");}
     finally{setDeletingId(null);}
   };
 
-  const totalAnual=facturi.filter(f=>f.an===CY).reduce((a,f)=>a+parseFloat(f.total_plata),0);
-  const totalGeneral=facturi.reduce((a,f)=>a+parseFloat(f.total_plata),0);
-  const canSave=total&&!saving;
+  const suma=list=>list.reduce((a,f)=>a+parseFloat(f.total_plata),0);
+  const valori=facturi.map(f=>parseFloat(f.total_plata));
 
   return(
     <div>
-      <div style={{display:"flex",gap:8,marginBottom:18}}>
-        {[["adauga","➕ Adaugă"],["istoric","📋 Istoric"]].map(([v,lbl])=>(
-          <button key={v} onClick={()=>setView(v)} style={{flex:1,padding:"10px",borderRadius:12,border:"none",background:view===v?D.blue:D.card,color:view===v?"#fff":D.muted,fontWeight:600,fontSize:13,cursor:"pointer"}}>
-            {lbl}
-          </button>
-        ))}
-      </div>
-      {error&&<div style={{background:"#ef444420",color:"#fca5a5",padding:"10px 14px",fontSize:13,borderRadius:10,marginBottom:14,fontWeight:600}}>⚠️ {error}</div>}
+      <Segmented value={view} onChange={setView} first={["adauga","Adaugă","plus"]}/>
+      {error&&<Note error block>{error}</Note>}
 
       {view==="adauga"&&(
-        <div style={{background:D.card,borderRadius:18,padding:"20px 16px",border:`1px solid ${D.border}`}}>
-          <div style={{fontWeight:700,color:D.text,marginBottom:16,fontSize:15}}>🏢 Adaugă tabel administrație</div>
-          <div style={{display:"flex",flexDirection:"column",gap:12}}>
-            <label style={{display:"flex",flexDirection:"column",gap:5}}>
-              <span style={{fontSize:10,fontWeight:600,color:D.sub,textTransform:"uppercase",letterSpacing:"0.4px"}}>Luna</span>
-              <select value={luna} onChange={e=>setLuna(e.target.value)}
-                style={{border:`1px solid ${D.border}`,borderRadius:10,padding:"10px 12px",fontSize:15,color:D.text,outline:"none",background:D.card2}}>
-                {LUNI_FULL.map(l=><option key={l} value={l}>{l}</option>)}
-              </select>
+        <div className="view">
+          <div className="card">
+            <h3 className="card-title">Tabel de la administrație</h3>
+            <div style={{display:"grid",gridTemplateColumns:"minmax(0,1.5fr) minmax(0,1fr)",gap:10,marginBottom:10}}>
+              <label className="field">
+                <span className="eyebrow">Luna</span>
+                <select value={luna} onChange={e=>setLuna(e.target.value)}>
+                  {LUNI_FULL.map(l=><option key={l} value={l}>{l}</option>)}
+                </select>
+              </label>
+              <label className="field">
+                <span className="eyebrow">Anul</span>
+                <input className="num" type="number" inputMode="numeric" value={an} onChange={e=>setAn(e.target.value)} style={{fontSize:17}}/>
+              </label>
+            </div>
+            <label className="field">
+              <span className="eyebrow">Total de plată (lei)</span>
+              <input className="num" type="number" inputMode="decimal" placeholder="0" value={total} onChange={e=>setTotal(e.target.value)} style={{fontSize:36,fontWeight:800}}/>
             </label>
-            <label style={{display:"flex",flexDirection:"column",gap:5}}>
-              <span style={{fontSize:10,fontWeight:600,color:D.sub,textTransform:"uppercase",letterSpacing:"0.4px"}}>Anul</span>
-              <input type="number" value={an} onChange={e=>setAn(e.target.value)}
-                style={{border:`1px solid ${D.border}`,borderRadius:10,padding:"10px 12px",fontSize:15,color:D.text,outline:"none",background:D.card2}}
-                onFocus={e=>e.target.style.border=`1px solid ${D.blue}`}
-                onBlur={e=>e.target.style.border=`1px solid ${D.border}`}
-              />
-            </label>
-            <label style={{display:"flex",flexDirection:"column",gap:5}}>
-              <span style={{fontSize:10,fontWeight:600,color:D.sub,textTransform:"uppercase",letterSpacing:"0.4px"}}>Total de plată (lei)</span>
-              <input type="number" placeholder="ex: 322" value={total} onChange={e=>setTotal(e.target.value)}
-                style={{border:`1.5px solid ${D.green}66`,borderRadius:10,padding:"12px 12px",fontSize:22,color:D.text,outline:"none",background:D.card2,fontVariantNumeric:"tabular-nums",fontWeight:700}}
-                onFocus={e=>e.target.style.border=`2px solid ${D.green}`}
-                onBlur={e=>e.target.style.border=`1.5px solid ${D.green}66`}
-              />
-            </label>
-            <button onClick={handleSave} disabled={!canSave} style={{width:"100%",padding:"14px",borderRadius:12,border:"none",background:canSave?"linear-gradient(90deg,#22c55e,#16a34a)":D.card2,color:canSave?"#fff":D.sub,fontSize:15,fontWeight:700,cursor:canSave?"pointer":"not-allowed",display:"flex",alignItems:"center",justifyContent:"center",gap:8}}>
-              {saving?<div className="spinner"/>:saved?"✅ Salvat!":"💾 Salvează"}
-            </button>
+            {problema&&!saved&&<Note error>{problema}</Note>}
           </div>
+          <button className={`primary${saved?" done":""}`} onClick={handleSave} disabled={!canSave&&!saved}>
+            {saving?<span className="spinner"/>:saved?<><Icon name="check"/>Salvat!</>:"Salvează tabelul"}
+          </button>
         </div>
       )}
 
-      {view==="istoric"&&(
-        <div>
-          {/* Stats */}
-          <div style={{display:"flex",gap:8,marginBottom:14}}>
-            <div style={{flex:1,background:"linear-gradient(135deg,#1e3a5f,#1d4ed8)",borderRadius:14,padding:"14px",color:"#fff",textAlign:"center"}}>
-              <div style={{fontSize:10,opacity:0.7,marginBottom:4}}>Total {CY}</div>
-              <div style={{fontSize:22,fontWeight:900}}>{totalAnual.toFixed(0)} <span style={{fontSize:12,fontWeight:500}}>lei</span></div>
-            </div>
-            <div style={{flex:1,background:D.card,borderRadius:14,padding:"14px",border:`1px solid ${D.border}`,textAlign:"center"}}>
-              <div style={{fontSize:10,color:D.sub,marginBottom:4}}>Total general</div>
-              <div style={{fontSize:22,fontWeight:900,color:D.text}}>{totalGeneral.toFixed(0)} <span style={{fontSize:12,fontWeight:500,color:D.sub}}>lei</span></div>
+      {view==="istoric"&&(facturi.length===0?<Empty icon="receipt" text="Niciun tabel salvat"/>:(
+        <div className="view">
+          <div className="hero">
+            <div className="eyebrow">Total plătit în {CY}</div>
+            <div className="big num">{fmt(suma(facturi.filter(f=>f.an===CY)))}<em>lei</em></div>
+            <div className="stats two num">
+              <div><small>Total general</small><b>{fmt(suma(facturi))} lei</b></div>
+              <div><small>Medie lunară</small><b>{fmt(suma(facturi)/facturi.length)} lei</b></div>
+              <div><small>Minim</small><b>{fmt(Math.min(...valori))} lei</b></div>
+              <div><small>Maxim</small><b>{fmt(Math.max(...valori))} lei</b></div>
             </div>
           </div>
 
-          {/* Grafic */}
-          <GraficFacturi facturi={facturi}/>
+          <div className="card">
+            <h3 className="card-title">Evoluție plăți lunare<small>ultimele {Math.min(12,facturi.length)}</small></h3>
+            <BarChart colors={[BAIE]}
+              items={facturi.map(f=>({id:f.id,label:LUNI[f.luna_index],title:f.luna,values:[parseFloat(f.total_plata)]}))}
+              detail={i=><><b>{i.title}</b> · {fmt(i.values[0],2)} lei</>}/>
+          </div>
 
-          {/* Lista */}
-          {facturi.length===0?(
-            <div style={{textAlign:"center",padding:"40px 20px",color:D.sub,background:D.card,borderRadius:16,border:`1px dashed ${D.border}`}}>
-              <div style={{fontSize:36,marginBottom:8}}>🏢</div>
-              <div style={{fontWeight:600,color:D.muted}}>Niciun tabel salvat</div>
-            </div>
-          ):facturi.map(f=>(
-            <div key={f.id} style={{background:D.card,borderRadius:14,border:`1px solid ${D.border}`,padding:"13px 14px",marginBottom:8,display:"flex",alignItems:"center",justifyContent:"space-between",opacity:deletingId===f.id?0.4:1}}>
-              <div style={{fontWeight:700,color:D.text,fontSize:13}}>📅 {f.luna}</div>
-              <div style={{display:"flex",alignItems:"center",gap:10}}>
-                <span style={{fontSize:19,fontWeight:800,color:D.green,fontVariantNumeric:"tabular-nums"}}>{parseFloat(f.total_plata).toFixed(0)} <span style={{fontSize:12,fontWeight:500,color:D.sub}}>lei</span></span>
-                <button onClick={()=>handleDelete(f.id)} style={{background:"none",border:"none",cursor:"pointer",color:D.border,fontSize:16,padding:"2px 4px"}}>✕</button>
-              </div>
+          <div className="section-head"><h2>Toate tabelele</h2></div>
+          {[...facturi].reverse().map(f=>(
+            <div key={f.id} className="row" style={{opacity:deletingId===f.id?0.4:1}}>
+              <div className="row-main"><b>{f.luna}</b></div>
+              <div className="row-value num">{fmt(parseFloat(f.total_plata),2)}<em>lei</em></div>
+              <DeleteButton label={f.luna} onClick={()=>handleDelete(f.id)}/>
             </div>
           ))}
         </div>
-      )}
+      ))}
     </div>
   );
 }
@@ -458,39 +619,35 @@ function App(){
       .catch(()=>setError("Nu s-a putut conecta la baza de date."))
       .finally(()=>setLoading(false));
   },[]);
+  useEffect(()=>{window.scrollTo(0,0);},[tab]);
 
   return(
-    <div style={{minHeight:"100vh",background:D.bg,paddingBottom:80}}>
-      <div style={{background:D.header,padding:"env(safe-area-inset-top,20px) 20px 20px",textAlign:"center",color:"#fff",boxShadow:"0 4px 20px rgba(0,0,0,0.4)"}}>
-        <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:10,marginBottom:3}}>
-          <span style={{fontSize:26}}>🏠</span>
-          <h1 style={{margin:0,fontSize:19,fontWeight:800,letterSpacing:"-0.5px"}}>Admin Apartament 4</h1>
+    <div className="wrap">
+      <header className="appbar">
+        <div className="logo"><Icon name="home" size={24}/></div>
+        <div>
+          <h1>Apartament 4 Florescu</h1>
+          <p>Strada Mareșal Constantin Prezan nr. 109</p>
         </div>
-        <p style={{margin:0,opacity:0.6,fontSize:11}}>Florescu • Str. Mrs. C-tin Prezan</p>
-      </div>
+      </header>
 
-      {error&&<div style={{background:"#ef444420",color:"#fca5a5",padding:"10px 16px",fontSize:13,textAlign:"center",fontWeight:600}}>⚠️ {error}</div>}
+      {error&&<Note error block>{error}</Note>}
 
-      <div style={{maxWidth:680,margin:"0 auto",padding:"18px 14px 0"}}>
-        {loading?(
-          <div style={{textAlign:"center",padding:"60px 20px",color:D.sub}}>
-            <div style={{fontSize:36,marginBottom:10}} className="pulse">🏠</div>
-            <div style={{fontWeight:600,color:D.muted}}>Se încarcă datele...</div>
-          </div>
-        ):(
-          <>
-            <div style={{display:"flex",gap:8,marginBottom:20,background:D.card,borderRadius:16,padding:5,border:`1px solid ${D.border}`}}>
-              {[["apa","💧","Apă"],["facturi","🏢","Tabel Admin"]].map(([id,emoji,lbl])=>(
-                <button key={id} onClick={()=>setTab(id)} style={{flex:1,padding:"10px 8px",borderRadius:12,border:"none",background:tab===id?D.blue:"transparent",color:tab===id?"#fff":D.sub,fontWeight:700,fontSize:13,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:6}}>
-                  <span>{emoji}</span>{lbl}
-                </button>
-              ))}
-            </div>
+      {loading?(
+        <div aria-label="Se încarcă datele"><div className="skeleton"/><div className="skeleton"/><div className="skeleton"/></div>
+      ):(
+        <>
+          <main>
             {tab==="apa"&&<TabApa citiri={citiri} setCitiri={setCitiri}/>}
             {tab==="facturi"&&<TabFacturi facturi={facturi} setFacturi={setFacturi}/>}
-          </>
-        )}
-      </div>
+          </main>
+          <nav className="nav">
+            {[["apa","drop","Apă"],["facturi","receipt","Tabel Admin"]].map(([id,icon,lbl])=>(
+              <button key={id} className={tab===id?"on":""} onClick={()=>setTab(id)}><Icon name={icon} size={21}/>{lbl}</button>
+            ))}
+          </nav>
+        </>
+      )}
     </div>
   );
 }
